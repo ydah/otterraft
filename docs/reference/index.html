@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference Guide | otterraft</title>
+  <meta name="description" content="Simple YAML Frontmatter Parser.">
+  <link rel="icon" href="../gem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Project">
+    <a class="brand" href="../"><img src="../gem.svg" width="36" height="36" alt="">otterraft</a>
+    <a href="https://github.com/ydah/otterraft">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main class="manual">
+  <aside><details open><summary>On this page</summary>
+<a href="#usage">Usage</a>
+<a class="sub" href="#usage-1">Options</a>
+<a class="sub" href="#usage-2">Parsing With Body</a>
+</details></aside>
+  <article>
+    <h1>Reference Guide</h1>
+    <p>Examples and options from the <a href="https://github.com/ydah/otterraft#readme">otterraft README on main</a>. Check the <a href="https://rubygems.org/gems/otterraft">published version</a> for release availability.</p>
+<h2 id="usage">Usage</h2>
+<p>Otterraft is a simple YAML Frontmatter parser for Ruby. It can be used to parse YAML Frontmatter from a string.</p>
+<pre><code class="language-ruby">text = &lt;&lt;~MARKDOWN_TEXT
+---
+title: Hello, World!
+date: 2021-01-01 12:00 JST
+tags:
+- hello
+- world
+- ruby
+---
+
+# Hello, World!
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+- First item
+- Second item
+MARKDOWN_TEXT
+
+Otterraft.parse(text)
+# =&gt; { &quot;title&quot; =&gt; &quot;Hello, World!&quot;, &quot;date&quot; =&gt; &quot;2021-01-01 12:00 JST&quot;, &quot;tags&quot; =&gt; [&quot;hello&quot;, &quot;world&quot;, &quot;ruby&quot;] }
+</code></pre>
+<p>Otterraft can also be used to parse YAML Frontmatter from a file.
+If you have a file named <code>hello.md</code> with the following content:</p>
+<pre><code class="language-markdown">---
+title: How to use parse from file
+date: 2024-12-31 23:59 JST
+tags:
+- how-to
+- parse
+---
+
+# Hello, World!
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+</code></pre>
+<p>You can parse the file like this:</p>
+<pre><code class="language-ruby">Otterraft.parse_file('hello.md')
+# =&gt; { &quot;title&quot; =&gt; &quot;How to use parse from file&quot;, &quot;date&quot; =&gt; &quot;2024-12-31 23:59 JST&quot;, &quot;tags&quot; =&gt; [&quot;how-to&quot;, &quot;parse&quot;] }
+</code></pre>
+<h3 id="usage-1">Options</h3>
+<p>Otterraft supports several options to control the returned structure.</p>
+<pre><code class="language-ruby">Otterraft.parse(text, symbolize_keys: true)
+# =&gt; { title: &quot;Hello, World!&quot;, date: &quot;2021-01-01 12:00 JST&quot;, tags: [&quot;hello&quot;, &quot;world&quot;, &quot;ruby&quot;] }
+
+Otterraft.parse(text, format: :open_struct)
+# =&gt; #&lt;OpenStruct title=&quot;Hello, World!&quot;, date=&quot;2021-01-01 12:00 JST&quot;, tags=[&quot;hello&quot;, &quot;world&quot;, &quot;ruby&quot;]&gt;
+</code></pre>
+<p>Available options:</p>
+<ul>
+<li><code>symbolize_keys</code>: Convert hash keys to symbols</li>
+<li><code>format</code>: Return format (<code>:hash</code> or <code>:open_struct</code>)</li>
+<li><code>multiple</code>: Parse multiple frontmatter blocks and return an array</li>
+<li><code>strict</code>: When <code>false</code>, return <code>nil</code> (or <code>[]</code> for <code>multiple: true</code>) if no frontmatter is found</li>
+</ul>
+<h3 id="usage-2">Parsing With Body</h3>
+<p>You can also parse the frontmatter and retrieve the remaining body.</p>
+<pre><code class="language-ruby">result = Otterraft.parse_with_body(text)
+result.frontmatter # =&gt; { &quot;title&quot; =&gt; &quot;Hello, World!&quot;, ... }
+result.body        # =&gt; &quot;# Hello, World!\nLorem ipsum...&quot;
+</code></pre>
+  </article>
+</main>
+<footer>
+  <a href="https://rubygems.org/gems/otterraft">RubyGems</a>
+  <a href="https://github.com/ydah/otterraft#readme">README</a>
+  <a href="https://github.com/ydah/otterraft/issues">Issues</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Read YAML front matter | otterraft</title>
+  <meta name="description" content="Simple YAML Frontmatter Parser.">
+  <link rel="icon" href="./gem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Project">
+    <a class="brand" href="./"><img src="./gem.svg" width="36" height="36" alt="">otterraft</a>
+    <a href="./reference/">Reference Guide</a><a href="https://github.com/ydah/otterraft">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main>
+  <div class="intro">
+    <h1>Read YAML front matter</h1>
+    <p>Simple YAML Frontmatter Parser.</p>
+    <div class="actions">
+      <a class="primary" href="#start">Get started <span aria-hidden="true">→</span></a>
+      <a href="./reference/">Reference Guide</a>
+    </div>
+  </div>
+  <div class="start" id="start">
+    <section>
+      <h2>Quick start</h2>
+      <p>Install from RubyGems with Ruby ≥ 2.7.</p>
+      <pre><code>gem install otterraft</code></pre>
+      <a href="https://github.com/ydah/otterraft#installation">Installation on GitHub</a>
+      <a href="https://rubygems.org/gems/otterraft">Releases on RubyGems</a>
+    </section>
+    <section class="example">
+      <h2>Example <small>Ruby</small></h2>
+      <pre tabindex="0"><code>Otterraft.parse_file('hello.md')
+# =&gt; { "title" =&gt; "How to use parse from file", "date" =&gt; "2024-12-31 23:59 JST", "tags" =&gt; ["how-to", "parse"] }</code></pre>
+      <a href="https://github.com/ydah/otterraft#usage">View example on main <span aria-hidden="true">↗</span></a>
+    </section>
+  </div>
+</main>
+<footer>
+  <a href="https://rubygems.org/gems/otterraft">RubyGems</a>
+  <a href="https://github.com/ydah/otterraft#readme">README</a>
+  <a href="https://github.com/ydah/otterraft/issues">Issues</a>
+</footer>
+</body>
+</html>
