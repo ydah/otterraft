@@ -1,8 +1,28 @@
+<div align="center">
+
 # Otterraft
 
-[![Gem Version](https://badge.fury.io/rb/otterraft.svg)](https://badge.fury.io/rb/otterraft)
-[![CI](https://github.com/ydah/otterraft/actions/workflows/ci.yml/badge.svg)](https://github.com/ydah/otterraft/actions/workflows/ci.yml)
-[![RubyDoc](https://img.shields.io/badge/%F0%9F%93%9ARubyDoc-documentation-informational.svg)](https://www.rubydoc.info/gems/otterraft)
+<p align="center">
+  <a href="https://rubygems.org/gems/otterraft"><img src="https://img.shields.io/gem/v/otterraft?style=flat-square&amp;label=gem&amp;color=319e8c&amp;logo=rubygems&amp;logoColor=white" alt="RubyGems version"></a>
+  <a href="https://rubygems.org/gems/otterraft"><img src="https://img.shields.io/gem/dt/otterraft?style=flat-square&amp;label=downloads&amp;color=4d69af" alt="Total RubyGems downloads"></a>
+  <a href="otterraft.gemspec"><img src="https://img.shields.io/badge/Ruby-2.7%2B-cc342d?style=flat-square&amp;logo=ruby&amp;logoColor=white" alt="Ruby &gt;= 2.7"></a>
+  <a href="https://github.com/ydah/otterraft/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/ydah/otterraft/ci.yml?style=flat-square&amp;branch=main&amp;label=CI" alt="CI status"></a>
+  <a href="LICENSE.txt"><img src="https://img.shields.io/badge/license-MIT-356aa0?style=flat-square" alt="MIT license"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/ydah/otterraft/actions/workflows/codeql.yml"><img src="https://img.shields.io/github/actions/workflow/status/ydah/otterraft/codeql.yml?style=flat-square&amp;branch=main&amp;label=CodeQL" alt="CodeQL status"></a>
+  <a href="https://github.com/ydah/otterraft/actions/workflows/zizmor.yml"><img src="https://img.shields.io/github/actions/workflow/status/ydah/otterraft/zizmor.yml?style=flat-square&amp;branch=main&amp;label=zizmor" alt="zizmor status"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-history-626b80?style=flat-square" alt="Changelog"></a>
+  <a href="https://github.com/ydah/otterraft/issues"><img src="https://img.shields.io/github/issues/ydah/otterraft?style=flat-square&amp;label=issues" alt="Open issues"></a>
+  <a href="https://www.rubydoc.info/gems/otterraft"><img src="https://img.shields.io/badge/%F0%9F%93%9ARubyDoc-documentation-informational.svg" alt="RubyDoc"></a>
+</p>
+
+<p align="center">
+  <a href="#installation">Installation</a> · <a href="#usage">Usage</a> · <a href="#contributing">Contributing</a> · <a href="#license">License</a>
+</p>
+
+</div>
 
 Simple [YAML Frontmatter](https://pandoc.org/MANUAL.html#extension-yaml_metadata_block) parser for Ruby.
 
